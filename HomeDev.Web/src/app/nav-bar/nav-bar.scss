@@ -1,0 +1,11 @@
+.nav-bar-container {
+  background-color: var(--mat-sys-primary-container);
+  padding: 8px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Keeps it above other scrolling content */
+}
+
+.nav-bar-item-selected {
+  background: color-mix(in srgb,var(--mat-sys-primary) 10%,transparent);
+}

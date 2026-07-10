@@ -4,6 +4,11 @@ export const routes: Routes = [
   {
     path: '',
     title: 'Home.Dev',
-    loadComponent: () => import('./app').then((m) => m.App)
+    loadComponent: () => import('./home/home').then((m) => m.Home)
+  },
+  {
+    path: 'recipes',
+    title: 'Recipes',
+    loadComponent: () => import('./recipes/recipes').then((m) => m.Recipes)
   }
 ];
