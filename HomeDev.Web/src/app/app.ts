@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Health } from './services/health';
 
 @Component({
   selector: 'app-root',
@@ -7,6 +8,19 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('HomeDev.Web');
+export class App implements OnInit {
+  protected readonly title = signal('Home.Dev');
+  private healthService = inject(Health);
+  protected healthStatus = signal<string | null>(null);
+
+  ngOnInit(): void {
+    this.healthService.getHealth().subscribe({
+      next: (status) => {
+        this.healthStatus.set(status.status);
+      },
+      error: (error) => {
+        console.error('Error fetching health status:', error);
+      }
+    })
+  }
 }
